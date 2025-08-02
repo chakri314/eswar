@@ -22,7 +22,10 @@ export const StartScreen = ({ onStart, message, loadingMessage }: StartScreenPro
         <Play className="mr-2 h-6 w-6" />
         Start Game
       </Button>
-      <p className="text-muted-foreground mt-8 text-sm">Click or Press Space to Flap</p>
+      <div className="mt-8 text-sm text-muted-foreground">
+        <p>Click or Press Space to Flap</p>
+        <p className="mt-2">The bird shouldn't touch the pipes</p>
+      </div>
     </div>
   );
 };
