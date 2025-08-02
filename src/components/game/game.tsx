@@ -48,6 +48,7 @@ const Game = () => {
   const [highScore, setHighScore] = useState(0);
   const [motivationalMessage, setMotivationalMessage] = useState('');
   const [loadingMessage, setLoadingMessage] = useState(true);
+  const [groundX, setGroundX] = useState(0);
 
   // Refs for game logic to avoid stale state in game loop
   const birdYRef = useRef(birdY);
@@ -59,6 +60,7 @@ const Game = () => {
   const gameLoopRef = useRef<number>();
   const lastPipeTimeRef = useRef(0);
   const highScoreRef = useRef(highScore);
+  const groundXRef = useRef(groundX);
 
   // Sync refs with state
   useEffect(() => { birdYRef.current = birdY; }, [birdY]);
@@ -67,6 +69,7 @@ const Game = () => {
   useEffect(() => { scoreRef.current = score; }, [score]);
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);
   useEffect(() => { highScoreRef.current = highScore; }, [highScore]);
+  useEffect(() => { groundXRef.current = groundX; }, [groundX]);
   
   // Load high score from local storage
   useEffect(() => {
@@ -118,6 +121,7 @@ const Game = () => {
     birdVelocityRef.current = 0;
     setPipes([]);
     setScore(0);
+    setGroundX(0);
     lastPipeTimeRef.current = 0;
     fetchMessage('loading');
   }, [fetchMessage]);
@@ -144,6 +148,10 @@ const Game = () => {
       gameLoopRef.current = requestAnimationFrame(gameLoop);
       return
     };
+
+    // Ground movement
+    groundXRef.current = (groundXRef.current - PIPE_SPEED) % 40;
+    setGroundX(groundXRef.current);
 
     // Bird physics
     birdVelocityRef.current += GRAVITY;
@@ -275,12 +283,14 @@ const Game = () => {
       ))}
       
       <div 
-        className={`absolute bottom-0 w-full z-10 ${gameState === 'playing' ? 'ground-moving' : ''}`}
+        className="absolute bottom-0 w-full z-10"
         style={{ 
           height: GROUND_HEIGHT,
           background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
           backgroundSize: '40px 100%',
-          borderTop: '4px solid #8B4513'
+          borderTop: '4px solid #8B4513',
+          backgroundPositionX: `${groundX}px`,
+          willChange: 'background-position-x'
         }}
         aria-hidden="true"
       />
