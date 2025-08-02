@@ -33,6 +33,7 @@ const Game = () => {
   const [birdY, setBirdY] = useState(GAME_HEIGHT / 2 - BIRD_SIZE / 2); // for rendering
   const [pipes, setPipes] = useState<PipeState[]>([]);
   const [score, setScore] = useState(0);
+  const [highScore, setHighScore] = useState(0);
   const [motivationalMessage, setMotivationalMessage] = useState('');
   const [loadingMessage, setLoadingMessage] = useState(true);
 
@@ -44,12 +45,22 @@ const Game = () => {
   const gameStateRef = useRef(gameState);
   const gameLoopRef = useRef<number>();
   const lastPipeTimeRef = useRef(0);
+  const highScoreRef = useRef(highScore);
 
   // Sync refs with state
   useEffect(() => { birdYRef.current = birdY; }, [birdY]);
   useEffect(() => { pipesRef.current = pipes; }, [pipes]);
   useEffect(() => { scoreRef.current = score; }, [score]);
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);
+  useEffect(() => { highScoreRef.current = highScore; }, [highScore]);
+  
+  // Load high score from local storage
+  useEffect(() => {
+    const savedHighScore = localStorage.getItem('floppyBirdHighScore');
+    if (savedHighScore) {
+      setHighScore(parseInt(savedHighScore, 10));
+    }
+  }, []);
 
   const fetchMessage = useCallback(async (situation: 'loading' | 'gameover') => {
     setLoadingMessage(true);
@@ -68,6 +79,10 @@ const Game = () => {
       if (gameStateRef.current !== 'gameOver') {
           setGameState('gameOver');
           fetchMessage('gameover');
+          if (scoreRef.current > highScoreRef.current) {
+            setHighScore(scoreRef.current);
+            localStorage.setItem('floppyBirdHighScore', scoreRef.current.toString());
+          }
       }
   }, [fetchMessage]);
 
@@ -139,10 +154,10 @@ const Game = () => {
 
   useEffect(() => {
     const handleAction = () => {
-      if (gameStateRef.current === 'playing') {
-        flap();
-      } else if (gameStateRef.current === 'start') {
+      if (gameStateRef.current === 'start') {
         startGame();
+      } else if (gameStateRef.current === 'playing') {
+        flap();
       }
     };
     
@@ -222,7 +237,7 @@ const Game = () => {
 
       {gameState === 'gameOver' && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/20">
-          <GameOverScreen onRestart={resetGame} score={score} message={motivationalMessage} loadingMessage={loadingMessage} />
+          <GameOverScreen onRestart={resetGame} score={score} highScore={highScore} message={motivationalMessage} loadingMessage={loadingMessage} />
         </div>
       )}
     </div>
