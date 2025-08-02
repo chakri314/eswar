@@ -275,11 +275,11 @@ const Game = () => {
       ))}
       
       <div 
-        className="absolute bottom-0 w-full z-10" 
+        className={`absolute bottom-0 w-full z-10 ${gameState === 'playing' ? 'ground-moving' : ''}`}
         style={{ 
           height: GROUND_HEIGHT,
           background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
-          backgroundSize: '20px 100%',
+          backgroundSize: '40px 100%',
           borderTop: '4px solid #8B4513'
         }}
         aria-hidden="true"
