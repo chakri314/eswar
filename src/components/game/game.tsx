@@ -198,7 +198,7 @@ const Game = () => {
 
   return (
     <div
-      className="relative overflow-hidden bg-primary shadow-2xl rounded-lg border-4 border-foreground/10 select-none"
+      className="relative overflow-hidden bg-gradient-to-b from-sky-300 to-primary shadow-2xl rounded-lg border-4 border-foreground/10 select-none"
       style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
       role="application"
       aria-label="Floppy Bird Game"
