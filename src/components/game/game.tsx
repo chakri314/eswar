@@ -6,6 +6,8 @@ import { Pipe } from './pipe';
 import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
 import { fetchMotivationalMessage } from '@/app/actions';
+import { Cloud } from './cloud';
+
 
 // Game constants
 const GAME_WIDTH = 480;
@@ -19,6 +21,7 @@ const PIPE_GAP = 200;
 const PIPE_SPEED = 3.5;
 const PIPE_INTERVAL = 1400; // ms
 const GROUND_HEIGHT = 20;
+const NUM_CLOUDS = 5;
 
 type GameState = 'start' | 'playing' | 'gameOver';
 
@@ -28,10 +31,19 @@ type PipeState = {
   passed: boolean;
 };
 
+type CloudState = {
+    x: number;
+    y: number;
+    size: number;
+    opacity: number;
+    speed: number;
+};
+
 const Game = () => {
   const [gameState, setGameState] = useState<GameState>('start');
   const [birdY, setBirdY] = useState(GAME_HEIGHT / 2 - BIRD_SIZE / 2); // for rendering
   const [pipes, setPipes] = useState<PipeState[]>([]);
+  const [clouds, setClouds] = useState<CloudState[]>([]);
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(0);
   const [motivationalMessage, setMotivationalMessage] = useState('');
@@ -41,6 +53,7 @@ const Game = () => {
   const birdYRef = useRef(birdY);
   const birdVelocityRef = useRef(0);
   const pipesRef = useRef(pipes);
+  const cloudsRef = useRef(clouds);
   const scoreRef = useRef(score);
   const gameStateRef = useRef(gameState);
   const gameLoopRef = useRef<number>();
@@ -50,6 +63,7 @@ const Game = () => {
   // Sync refs with state
   useEffect(() => { birdYRef.current = birdY; }, [birdY]);
   useEffect(() => { pipesRef.current = pipes; }, [pipes]);
+  useEffect(() => { cloudsRef.current = clouds; }, [clouds]);
   useEffect(() => { scoreRef.current = score; }, [score]);
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);
   useEffect(() => { highScoreRef.current = highScore; }, [highScore]);
@@ -60,6 +74,18 @@ const Game = () => {
     if (savedHighScore) {
       setHighScore(parseInt(savedHighScore, 10));
     }
+  }, []);
+
+  // Initialize clouds
+  useEffect(() => {
+    const initialClouds = Array.from({ length: NUM_CLOUDS }).map(() => ({
+      x: Math.random() * GAME_WIDTH,
+      y: Math.random() * (GAME_HEIGHT / 2),
+      size: Math.random() * 50 + 50,
+      opacity: Math.random() * 0.5 + 0.3,
+      speed: Math.random() * 0.5 + 0.2,
+    }));
+    setClouds(initialClouds);
   }, []);
 
   const fetchMessage = useCallback(async (situation: 'loading' | 'gameover') => {
@@ -101,7 +127,23 @@ const Game = () => {
   }, []);
 
   const gameLoop = useCallback(() => {
-    if (gameStateRef.current !== 'playing') return;
+    if (gameStateRef.current !== 'playing' && gameStateRef.current !== 'start') return;
+
+    // Cloud movement
+    let newClouds = cloudsRef.current.map(cloud => {
+        let newX = cloud.x - cloud.speed;
+        if (newX + cloud.size < 0) {
+            newX = GAME_WIDTH;
+            cloud.y = Math.random() * (GAME_HEIGHT / 2);
+        }
+        return { ...cloud, x: newX };
+    });
+    setClouds(newClouds);
+
+    if (gameStateRef.current !== 'playing') {
+      gameLoopRef.current = requestAnimationFrame(gameLoop);
+      return
+    };
 
     // Bird physics
     birdVelocityRef.current += GRAVITY;
@@ -174,10 +216,12 @@ const Game = () => {
   }, [flap, startGame]);
 
   useEffect(() => {
-    if (gameState === 'playing') {
+    if (gameState === 'playing' || gameState === 'start') {
       lastPipeTimeRef.current = performance.now();
-      birdYRef.current = GAME_HEIGHT / 2 - BIRD_SIZE / 2;
-      birdVelocityRef.current = 0;
+      if (gameState === 'playing') {
+        birdYRef.current = GAME_HEIGHT / 2 - BIRD_SIZE / 2;
+        birdVelocityRef.current = 0;
+      }
       gameLoopRef.current = requestAnimationFrame(gameLoop);
     } else {
       if (gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current);
@@ -203,8 +247,19 @@ const Game = () => {
       role="application"
       aria-label="Floppy Bird Game"
     >
+      {clouds.map((cloud, index) => (
+        <Cloud
+          key={index}
+          x={cloud.x}
+          y={cloud.y}
+          size={cloud.size}
+          opacity={cloud.opacity}
+          speed={cloud.speed}
+        />
+      ))}
+
       <div className="absolute top-5 left-1/2 -translate-x-1/2 text-6xl font-extrabold text-primary-foreground/70 z-10" style={{textShadow: '3px 3px 6px rgba(0,0,0,0.2)'}}>
-        {score}
+        {gameState === 'playing' && score}
       </div>
 
       <Bird y={birdY} rotation={birdRotation} x={BIRD_X} size={BIRD_SIZE} />
@@ -220,7 +275,7 @@ const Game = () => {
       ))}
       
       <div 
-        className="absolute bottom-0 w-full" 
+        className="absolute bottom-0 w-full z-10" 
         style={{ 
           height: GROUND_HEIGHT,
           backgroundColor: '#D2691E',
