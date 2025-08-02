@@ -13,12 +13,11 @@ export const Pipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, gameHeig
   const bottomPipeHeight = gameHeight - bottomPipeTop;
 
   return (
-    <div style={{ left: `${x}px` }} className="absolute h-full w-full">
+    <div style={{ transform: `translateX(${x}px)` }} className="absolute h-full w-full">
       {/* Top Pipe */}
       <div
         className="absolute top-0 bg-accent"
         style={{
-          left: `${x}px`,
           width: `${pipeWidth}px`,
           height: `${topPipeHeight}px`,
         }}
@@ -29,7 +28,6 @@ export const Pipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, gameHeig
       <div
         className="absolute bg-accent"
         style={{
-          left: `${x}px`,
           top: `${bottomPipeTop}px`,
           width: `${pipeWidth}px`,
           height: `${bottomPipeHeight}px`,
