@@ -131,7 +131,10 @@ const Game = () => {
   }, []);
 
   const gameLoop = useCallback(() => {
-    if (gameStateRef.current !== 'playing' && gameStateRef.current !== 'start') return;
+    if (gameStateRef.current !== 'playing') {
+        gameLoopRef.current = requestAnimationFrame(gameLoop);
+        return;
+    }
 
     // Cloud movement
     let newClouds = cloudsRef.current.map(cloud => {
@@ -143,11 +146,6 @@ const Game = () => {
         return { ...cloud, x: newX };
     });
     setClouds(newClouds);
-
-    if (gameStateRef.current !== 'playing') {
-      gameLoopRef.current = requestAnimationFrame(gameLoop);
-      return
-    };
 
     // Ground movement
     groundXRef.current = (groundXRef.current - PIPE_SPEED) % 40;
@@ -224,12 +222,11 @@ const Game = () => {
   }, [flap, startGame]);
 
   useEffect(() => {
-    if (gameState === 'playing' || gameState === 'start') {
+    if (gameState === 'playing') {
       lastPipeTimeRef.current = performance.now();
-      if (gameState === 'playing') {
-        birdYRef.current = GAME_HEIGHT / 2 - BIRD_SIZE / 2;
-        birdVelocityRef.current = 0;
-      }
+      birdYRef.current = GAME_HEIGHT / 2 - BIRD_SIZE / 2;
+      setBirdY(GAME_HEIGHT / 2 - BIRD_SIZE / 2);
+      birdVelocityRef.current = 0;
       gameLoopRef.current = requestAnimationFrame(gameLoop);
     } else {
       if (gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current);
@@ -310,3 +307,5 @@ const Game = () => {
   );
 };
 export default Game;
+
+    
