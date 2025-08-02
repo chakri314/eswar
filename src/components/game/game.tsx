@@ -83,7 +83,7 @@ const Game = () => {
       y: Math.random() * (GAME_HEIGHT / 2),
       size: Math.random() * 50 + 50,
       opacity: Math.random() * 0.5 + 0.3,
-      speed: Math.random() * 0.5 + 0.2,
+      speed: Math.random() * 0.3 + 0.1,
     }));
     setClouds(initialClouds);
   }, []);
@@ -278,7 +278,8 @@ const Game = () => {
         className="absolute bottom-0 w-full z-10" 
         style={{ 
           height: GROUND_HEIGHT,
-          backgroundColor: '#D2691E',
+          background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
+          backgroundSize: '20px 100%',
           borderTop: '4px solid #8B4513'
         }}
         aria-hidden="true"
