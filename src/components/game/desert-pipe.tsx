@@ -110,16 +110,58 @@ const Sun: FC = () => (
   );
   
   const Cactus: FC<{ x: number; y: number; height: number; zIndex: number }> = ({ x, y, height, zIndex }) => {
-    const armHeight = height * 0.6;
-    const armWidth = height * 0.2;
+    const trunkWidth = height * 0.15;
+    const armWidth = height * 0.12;
+    const armHeight = height * 0.5;
+  
+    const cactusColor = '#556B2F';
+    const highlightColor = '#6B8E23';
+  
     return (
-      <div className="absolute" style={{ left: `${x}px`, bottom: `${y}px`, width: `${height * 0.25}px`, height: `${height}px`, zIndex }}>
+      <div className="absolute" style={{ left: `${x}px`, bottom: `${y}px`, width: `${trunkWidth * 3}px`, height: `${height}px`, zIndex: zIndex, transform: 'translateX(-50%)' }}>
         {/* Main Trunk */}
-        <div className="absolute bottom-0" style={{ left: '50%', transform: 'translateX(-50%)', width: '100%', height: '100%', backgroundColor: '#556B2F', borderRadius: '8px' }} />
+        <div
+          className="absolute bottom-0"
+          style={{
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: `${trunkWidth}px`,
+            height: '100%',
+            backgroundColor: cactusColor,
+            borderRadius: '10px 10px 0 0',
+          }}
+        >
+          <div className="absolute top-0 left-1 w-1 h-full" style={{backgroundColor: highlightColor}}></div>
+        </div>
+        
         {/* Left Arm */}
-        <div className="absolute" style={{ left: `-${armWidth * 0.8}px`, bottom: `${height * 0.3}px`, width: `${armWidth}px`, height: `${armHeight}px`, backgroundColor: '#556B2F', borderRadius: '8px', transform: 'rotate(-30deg)' }} />
+        <div
+          className="absolute"
+          style={{
+            left: `calc(50% - ${trunkWidth / 2}px)`,
+            transform: 'translateX(-100%)',
+            bottom: `${height * 0.35}px`,
+            width: `${armWidth}px`,
+            height: `${armHeight}px`,
+          }}
+        >
+            <div className="absolute bottom-0 w-full bg-transparent" style={{height: '50%', borderBottom: `10px solid ${cactusColor}`, borderLeft: `10px solid ${cactusColor}`, borderRadius: '0 0 0 20px'}}></div>
+            <div className="absolute top-0 w-full bg-transparent" style={{height: '50%', borderTop: `10px solid ${cactusColor}`, borderLeft: `10px solid ${cactusColor}`, borderRadius: '20px 0 0 0'}}></div>
+        </div>
+
         {/* Right Arm */}
-        <div className="absolute" style={{ right: `-${armWidth * 0.8}px`, bottom: `${height * 0.4}px`, width: `${armWidth}px`, height: `${armHeight * 0.8}px`, backgroundColor: '#556B2F', borderRadius: '8px', transform: 'rotate(30deg)' }} />
+        <div
+          className="absolute"
+          style={{
+            left: `calc(50% + ${trunkWidth / 2}px)`,
+            bottom: `${height * 0.5}px`,
+            width: `${armWidth}px`,
+            height: `${armHeight * 0.8}px`,
+          }}
+        >
+          <div className="absolute bottom-0 w-full bg-transparent" style={{height: '50%', borderBottom: `10px solid ${cactusColor}`, borderRight: `10px solid ${cactusColor}`, borderRadius: '0 0 20px 0'}}></div>
+            <div className="absolute top-0 w-full bg-transparent" style={{height: '50%', borderTop: `10px solid ${cactusColor}`, borderRight: `10px solid ${cactusColor}`, borderRadius: '0 20px 0 0'}}></div>
+        </div>
       </div>
     );
   };
@@ -151,8 +193,8 @@ const Sun: FC = () => (
         <SandDune y={0} height={80} color="#D5B89A" zIndex={3} />
 
         {/* Foreground Cacti and Rocks */}
-        <Cactus x={50} y={100} height={80} zIndex={4} />
-        <Cactus x={400} y={120} height={100} zIndex={4} />
+        <Cactus x={80} y={100} height={80} zIndex={4} />
+        <Cactus x={420} y={120} height={100} zIndex={4} />
         
         {/* Foreground ground */}
         <div className="absolute bottom-0 w-full h-20 bg-[#B08968]" style={{zIndex: 5}}></div>
