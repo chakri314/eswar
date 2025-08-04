@@ -8,38 +8,46 @@ interface PipeProps {
   gameHeight: number;
 }
 
-const TreeTrunk: FC<{ width: number; height: number; style: React.CSSProperties }> = ({ width, height, style }) => (
-  <div
-    style={{
-      width: `${width}px`,
-      height: `${height}px`,
-      backgroundColor: '#654321',
-      borderLeft: '5px solid #553311',
-      borderRight: '5px solid #553311',
-      ...style,
-    }}
-    aria-hidden="true"
-  />
-);
+const PipePart: FC<{ width: number; height: number; isTop: boolean; bgColor: string; borderColor: string; highlightColor: string }> = ({ width, height, isTop, bgColor, borderColor, highlightColor }) => {
+  const pipeEndHeight = 40;
+  const pipeBodyHeight = height - pipeEndHeight;
+  const pipeEndWidth = width + 10;
+  const pipeEndOffset = (pipeEndWidth - width) / 2;
 
-const TreeLeaves: FC<{ width: number; style: React.CSSProperties }> = ({ width, style }) => (
-  <div
-    style={{
-      position: 'absolute',
-      width: `${width * 1.5}px`,
-      height: '100px',
-      left: '50%',
-      transform: 'translateX(-50%)',
-      ...style,
-    }}
-    aria-hidden="true"
-  >
-    <div style={{ position: 'absolute', top: '0', left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '40px solid transparent', borderRight: '40px solid transparent', borderBottom: '80px solid #228B22' }} />
-    <div style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderBottom: '60px solid #3CB371' }} />
-    <div style={{ position: 'absolute', top: '40px', left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '20px solid transparent', borderRight: '20px solid transparent', borderBottom: '40px solid #90EE90' }} />
-  </div>
-);
-
+  return (
+    <div className="absolute" style={{ width: `${width}px`, height: `${height}px`, ...(isTop ? { top: 0 } : { bottom: 0 }) }}>
+      {/* Pipe Body */}
+      <div
+        className="absolute"
+        style={{
+          width: `${width}px`,
+          height: `${pipeBodyHeight}px`,
+          backgroundColor: bgColor,
+          borderLeft: `3px solid ${borderColor}`,
+          borderRight: `3px solid ${borderColor}`,
+          ...(isTop ? { top: 0 } : { bottom: 0 }),
+        }}
+      >
+        <div className="absolute top-0 left-2 w-2 h-full" style={{backgroundColor: highlightColor, opacity: 0.6}}></div>
+      </div>
+      {/* Pipe End */}
+      <div
+        className="absolute"
+        style={{
+          width: `${pipeEndWidth}px`,
+          height: `${pipeEndHeight}px`,
+          left: `-${pipeEndOffset}px`,
+          backgroundColor: bgColor,
+          border: `3px solid ${borderColor}`,
+          borderRadius: '5px',
+          ...(isTop ? { top: `${pipeBodyHeight}px` } : { bottom: `${pipeBodyHeight}px` }),
+        }}
+       >
+         <div className="absolute top-1 left-1 w-2 h-full" style={{backgroundColor: highlightColor, opacity: 0.6}}></div>
+      </div>
+    </div>
+  );
+};
 
 export const TreePipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, gameHeight }) => {
   const bottomPipeTop = topPipeHeight + gap;
@@ -47,19 +55,25 @@ export const TreePipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, game
 
   return (
     <div className="absolute h-full" style={{ left: `${x}px`, width: `${pipeWidth}px`}}>
-      {/* Top Pipe (upside down tree) */}
-      <div className="absolute w-full" style={{ top: 0, height: `${topPipeHeight}px` }}>
-        <TreeTrunk width={pipeWidth / 2} height={topPipeHeight} style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)' }} />
-        <TreeLeaves width={pipeWidth} style={{ bottom: '-20px' }}/>
-      </div>
+      {/* Top Pipe (upside down) */}
+      <PipePart
+        width={pipeWidth}
+        height={topPipeHeight}
+        isTop={true}
+        bgColor="#8B4513"
+        borderColor="#553311"
+        highlightColor="#A0522D"
+       />
 
-      {/* Bottom Pipe (right side up tree) */}
-      <div className="absolute w-full" style={{ top: `${bottomPipeTop}px`, height: `${bottomPipeHeight}px` }}>
-        <TreeTrunk width={pipeWidth / 2} height={bottomPipeHeight} style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }} />
-        <TreeLeaves width={pipeWidth} style={{ top: '-20px' }}/>
-      </div>
+      {/* Bottom Pipe */}
+      <PipePart
+        width={pipeWidth}
+        height={bottomPipeHeight}
+        isTop={false}
+        bgColor="#8B4513"
+        borderColor="#553311"
+        highlightColor="#A0522D"
+      />
     </div>
   );
 };
-
-    
