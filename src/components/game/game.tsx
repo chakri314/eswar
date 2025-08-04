@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Bird } from './bird';
 import { Pipe } from './pipe';
+import { ForestPipe } from './forest-pipe';
+import { DesertPipe } from './desert-pipe';
 import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
 import { fetchMotivationalMessage } from '@/app/actions';
@@ -38,6 +40,48 @@ type CloudState = {
     opacity: number;
     speed: number;
 };
+
+type Theme = 'sky' | 'forest' | 'desert';
+
+const getTheme = (score: number): Theme => {
+  if (score >= 20) return 'desert';
+  if (score >= 10) return 'forest';
+  return 'sky';
+};
+
+const themeConfig = {
+  sky: {
+    background: 'from-sky-300 to-primary',
+    PipeComponent: Pipe,
+    groundStyle: { 
+        background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
+        backgroundSize: '40px 100%',
+        borderTop: '4px solid #8B4513',
+    },
+    showClouds: true,
+  },
+  forest: {
+    background: 'from-emerald-400 to-green-800',
+    PipeComponent: ForestPipe,
+    groundStyle: { 
+        background: 'linear-gradient(to right, #556B2F 50%, #6B8E23 50%)',
+        backgroundSize: '40px 100%',
+        borderTop: '4px solid #2F4F4F',
+    },
+    showClouds: false,
+  },
+  desert: {
+    background: 'from-amber-400 to-orange-600',
+    PipeComponent: DesertPipe,
+    groundStyle: { 
+        background: 'linear-gradient(to right, #F4A460 50%, #D2B48C 50%)',
+        backgroundSize: '40px 100%',
+        borderTop: '4px solid #8B4513',
+    },
+    showClouds: false,
+  },
+};
+
 
 const Game = () => {
   const [gameState, setGameState] = useState<GameState>('start');
@@ -127,28 +171,35 @@ const Game = () => {
   }, [fetchMessage]);
 
   const startGame = useCallback(() => {
-      setGameState('playing');
+      if(gameStateRef.current === 'start') {
+        setGameState('playing');
+      }
   }, []);
 
   const gameLoop = useCallback(() => {
     if (gameStateRef.current !== 'playing') {
-        gameLoopRef.current = requestAnimationFrame(gameLoop);
+        if(gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current);
         return;
     }
 
+    const currentTheme = getTheme(scoreRef.current);
+
     // Cloud movement
-    let newClouds = cloudsRef.current.map(cloud => {
-        let newX = cloud.x - cloud.speed;
-        if (newX + cloud.size < 0) {
-            newX = GAME_WIDTH;
-            cloud.y = Math.random() * (GAME_HEIGHT / 2);
-        }
-        return { ...cloud, x: newX };
-    });
-    setClouds(newClouds);
+    if (themeConfig[currentTheme].showClouds) {
+        let newClouds = cloudsRef.current.map(cloud => {
+            let newX = cloud.x - cloud.speed;
+            if (newX + cloud.size < 0) {
+                newX = GAME_WIDTH;
+                cloud.y = Math.random() * (GAME_HEIGHT / 2);
+            }
+            return { ...cloud, x: newX };
+        });
+        setClouds(newClouds);
+    }
+
 
     // Ground movement
-    groundXRef.current = (groundXRef.current - PIPE_SPEED) % 40;
+    groundXRef.current = (groundXRef.current - PIPE_SPEED);
     setGroundX(groundXRef.current);
 
     // Bird physics
@@ -244,15 +295,17 @@ const Game = () => {
 
 
   const birdRotation = Math.min(Math.max(-20, birdVelocityRef.current * 4), 90);
+  const activeTheme = getTheme(score);
+  const { PipeComponent, background, groundStyle, showClouds } = themeConfig[activeTheme];
 
   return (
     <div
-      className="relative overflow-hidden bg-gradient-to-b from-sky-300 to-primary shadow-2xl rounded-lg border-4 border-foreground/10 select-none"
+      className={`relative overflow-hidden bg-gradient-to-b ${background} shadow-2xl rounded-lg border-4 border-foreground/10 select-none`}
       style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
       role="application"
       aria-label="Floppy Bird Game"
     >
-      {clouds.map((cloud, index) => (
+      {showClouds && clouds.map((cloud, index) => (
         <Cloud
           key={index}
           x={cloud.x}
@@ -269,7 +322,7 @@ const Game = () => {
 
       <Bird y={birdY} rotation={birdRotation} x={BIRD_X} size={BIRD_SIZE} />
       {pipes.map((pipe, index) => (
-        <Pipe
+        <PipeComponent
           key={index}
           x={pipe.x}
           topPipeHeight={pipe.topPipeHeight}
@@ -283,9 +336,7 @@ const Game = () => {
         className="absolute bottom-0 w-full z-10"
         style={{ 
           height: GROUND_HEIGHT,
-          background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
-          backgroundSize: '40px 100%',
-          borderTop: '4px solid #8B4513',
+          ...groundStyle,
           backgroundPositionX: `${groundX}px`,
           willChange: 'background-position-x'
         }}
@@ -307,5 +358,3 @@ const Game = () => {
   );
 };
 export default Game;
-
-    
