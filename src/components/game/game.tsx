@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Bird } from './bird';
 import { Pipe } from './pipe';
-import { ForestPipe } from './forest-pipe';
+import { TreePipe } from './tree-pipe';
 import { DesertPipe } from './desert-pipe';
 import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
@@ -62,7 +62,7 @@ const themeConfig = {
   },
   forest: {
     background: 'from-emerald-400 to-green-800',
-    PipeComponent: ForestPipe,
+    PipeComponent: TreePipe,
     groundStyle: { 
         background: 'linear-gradient(to right, #556B2F 50%, #6B8E23 50%)',
         backgroundSize: '40px 100%',
@@ -199,7 +199,7 @@ const Game = () => {
 
 
     // Ground movement
-    setGroundX(gX => gX - PIPE_SPEED);
+    setGroundX(gX => (gX - PIPE_SPEED) % GAME_WIDTH);
 
     // Bird physics
     birdVelocityRef.current += GRAVITY;
@@ -336,7 +336,7 @@ const Game = () => {
         style={{ 
           height: GROUND_HEIGHT,
           ...groundStyle,
-          backgroundPositionX: `${groundX % 40}px`,
+          backgroundPositionX: `${groundX}px`,
           willChange: 'background-position-x'
         }}
         aria-hidden="true"
@@ -357,3 +357,5 @@ const Game = () => {
   );
 };
 export default Game;
+
+    
