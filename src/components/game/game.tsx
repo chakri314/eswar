@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Bird } from './bird';
-import { Pipe } from './pipe';
-import { TreePipe } from './tree-pipe';
-import { DesertPipe } from './desert-pipe';
 import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
 import { fetchMotivationalMessage } from '@/app/actions';
 import { Cloud } from './cloud';
+import { Pipe } from './pipe';
+import { TreePipe } from './tree-pipe';
+import { DesertPipe } from './desert-pipe';
 
 
 // Game constants
@@ -311,7 +311,7 @@ const Game = () => {
 
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-b ${background} shadow-2xl rounded-lg border-4 border-foreground/10 select-none`}
+      className={`relative overflow-hidden bg-gradient-to-b ${background} shadow-2xl rounded-lg border-4 border-foreground/10 select-none transition-all duration-1000 ease-in-out`}
       style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
       role="application"
       aria-label="Floppy Bird Game"
