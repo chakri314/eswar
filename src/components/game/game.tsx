@@ -199,8 +199,7 @@ const Game = () => {
 
 
     // Ground movement
-    groundXRef.current = (groundXRef.current - PIPE_SPEED);
-    setGroundX(groundXRef.current);
+    setGroundX(gX => gX - PIPE_SPEED);
 
     // Bird physics
     birdVelocityRef.current += GRAVITY;
@@ -260,7 +259,7 @@ const Game = () => {
       }
     };
     
-    const handleKeyPress = (e: KeyboardEvent) => { if (e.code === 'Space') handleAction(); };
+    const handleKeyPress = (e: KeyboardEvent) => { if (e.code === 'Space' || e.key === ' ') handleAction(); };
     window.addEventListener('keydown', handleKeyPress);
     window.addEventListener('mousedown', handleAction);
     window.addEventListener('touchstart', handleAction);
@@ -337,7 +336,7 @@ const Game = () => {
         style={{ 
           height: GROUND_HEIGHT,
           ...groundStyle,
-          backgroundPositionX: `${groundX}px`,
+          backgroundPositionX: `${groundX % 40}px`,
           willChange: 'background-position-x'
         }}
         aria-hidden="true"

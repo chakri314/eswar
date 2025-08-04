@@ -13,14 +13,14 @@ export const ForestPipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, ga
   const bottomPipeHeight = gameHeight - bottomPipeTop;
 
   return (
-    <div style={{ transform: `translateX(${x}px)` }} className="absolute h-full w-full">
+    <div className="absolute h-full w-full" style={{ left: `${x}px` }}>
       {/* Top Pipe */}
       <div
         className="absolute bg-green-700 border-2 border-green-900 shadow-xl"
         style={{
+          top: 0,
           width: `${pipeWidth}px`,
           height: `${topPipeHeight}px`,
-          left: `${x}px`,
           borderRadius: '5px',
         }}
         aria-hidden="true"
@@ -33,7 +33,6 @@ export const ForestPipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, ga
           top: `${bottomPipeTop}px`,
           width: `${pipeWidth}px`,
           height: `${bottomPipeHeight}px`,
-          left: `${x}px`,
           borderRadius: '5px',
         }}
         aria-hidden="true"
