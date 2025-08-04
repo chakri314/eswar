@@ -24,6 +24,7 @@ const PIPE_SPEED = 3.5;
 const PIPE_INTERVAL = 1400; // ms
 const GROUND_HEIGHT = 20;
 const NUM_CLOUDS = 5;
+const HITBOX_MARGIN = 5; // px
 
 type GameState = 'start' | 'playing' | 'gameOver';
 
@@ -199,7 +200,7 @@ const Game = () => {
 
 
     // Ground movement
-    setGroundX(gX => (gX - PIPE_SPEED) % GAME_WIDTH);
+    setGroundX(gX => (gX - PIPE_SPEED) % 40);
 
     // Bird physics
     birdVelocityRef.current += GRAVITY;
@@ -207,6 +208,12 @@ const Game = () => {
     setBirdY(birdYRef.current);
 
     // Collision checks
+    const birdTop = birdYRef.current + HITBOX_MARGIN;
+    const birdBottom = birdYRef.current + BIRD_SIZE - HITBOX_MARGIN;
+    const birdLeft = BIRD_X + HITBOX_MARGIN;
+    const birdRight = BIRD_X + BIRD_SIZE - HITBOX_MARGIN;
+
+
     if (birdYRef.current >= GAME_HEIGHT - GROUND_HEIGHT - BIRD_SIZE || birdYRef.current <= 0) {
       setGameOver();
       return;
@@ -226,11 +233,16 @@ const Game = () => {
 
     newPipes = newPipes.map(pipe => {
       const newX = pipe.x - PIPE_SPEED;
+      const pipeLeft = newX;
+      const pipeRight = newX + PIPE_WIDTH;
+      const topPipeBottom = pipe.topPipeHeight;
+      const bottomPipeTop = pipe.topPipeHeight + PIPE_GAP;
+
       // Pipe collision
       if (
-        BIRD_X < newX + PIPE_WIDTH &&
-        BIRD_X + BIRD_SIZE > newX &&
-        (birdYRef.current < pipe.topPipeHeight || birdYRef.current + BIRD_SIZE > pipe.topPipeHeight + PIPE_GAP)
+        birdRight > pipeLeft &&
+        birdLeft < pipeRight &&
+        (birdTop < topPipeBottom || birdBottom > bottomPipeTop)
       ) {
         setGameOver();
       }
@@ -357,5 +369,3 @@ const Game = () => {
   );
 };
 export default Game;
-
-    
