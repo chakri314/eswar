@@ -9,6 +9,7 @@ import { Cloud } from './cloud';
 import { DesertPipe } from './desert-pipe';
 import { Pipe } from './pipe';
 import { TreePipe } from './tree-pipe';
+import { ForestBackground } from './forest-pipe';
 
 
 // Game constants
@@ -60,6 +61,7 @@ const themeConfig = {
         borderTop: '4px solid #8B4513',
     },
     showClouds: true,
+    BackgroundComponent: null,
   },
   forest: {
     background: 'from-slate-400 to-emerald-700',
@@ -70,6 +72,7 @@ const themeConfig = {
         borderTop: '4px solid #2F4F4F',
     },
     showClouds: false,
+    BackgroundComponent: ForestBackground,
   },
   desert: {
     background: 'from-amber-400 to-orange-600',
@@ -80,6 +83,7 @@ const themeConfig = {
         borderTop: '4px solid #8B4513',
     },
     showClouds: false,
+    BackgroundComponent: null,
   },
 };
 
@@ -307,7 +311,7 @@ const Game = () => {
 
   const birdRotation = Math.min(Math.max(-20, birdVelocityRef.current * 4), 90);
   const activeTheme = getTheme(score);
-  const { PipeComponent, background, groundStyle, showClouds } = themeConfig[activeTheme];
+  const { PipeComponent, background, groundStyle, showClouds, BackgroundComponent } = themeConfig[activeTheme];
 
   return (
     <div
@@ -316,6 +320,7 @@ const Game = () => {
       role="application"
       aria-label="Floppy Bird Game"
     >
+      {BackgroundComponent && <BackgroundComponent />}
       {showClouds && clouds.map((cloud, index) => (
         <Cloud
           key={index}
