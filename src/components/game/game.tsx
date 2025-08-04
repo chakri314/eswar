@@ -6,7 +6,7 @@ import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
 import { fetchMotivationalMessage } from '@/app/actions';
 import { Cloud } from './cloud';
-import { DesertPipe } from './desert-pipe';
+import { DesertBackground, DesertPipe } from './desert-pipe';
 import { Pipe } from './pipe';
 import { TreePipe } from './tree-pipe';
 import { ForestBackground } from './forest-pipe';
@@ -83,7 +83,7 @@ const themeConfig = {
         borderTop: '4px solid #8B4513',
     },
     showClouds: false,
-    BackgroundComponent: null,
+    BackgroundComponent: DesertBackground,
   },
 };
 
