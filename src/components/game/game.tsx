@@ -176,9 +176,7 @@ const Game = () => {
   }, [fetchMessage]);
 
   const startGame = useCallback(() => {
-      if(gameStateRef.current === 'start') {
-        setGameState('playing');
-      }
+    setGameState('playing');
   }, []);
 
   const gameLoop = useCallback(() => {
