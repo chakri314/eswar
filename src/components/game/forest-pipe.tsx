@@ -19,6 +19,7 @@ const Mountain: FC<MountainProps> = ({ x, y, height, width, color }) => (
         height: `${height}px`,
         backgroundColor: color,
         clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
+        opacity: 0.8,
       }}
     />
   );
@@ -28,9 +29,9 @@ export const ForestBackground: FC = () => {
     return (
         <div className="absolute inset-0 z-0 overflow-hidden">
              {/* Background Mountains */}
-            <Mountain x={-50} y={-50} height={200} width={400} color="#2F4F4F" />
-            <Mountain x={150} y={-80} height={250} width={500} color="#556B2F" />
-            <Mountain x={300} y={-100} height={180} width={350} color="#2F4F4F" />
+            <Mountain x={-100} y={-50} height={200} width={400} color="#2F4F4F" />
+            <Mountain x={100} y={-80} height={250} width={500} color="#556B2F" />
+            <Mountain x={250} y={-100} height={180} width={350} color="#2F4F4F" />
 
             {/* Foreground Trees */}
             <Tree x={20} y={10} height={120} />
@@ -43,48 +44,46 @@ export const ForestBackground: FC = () => {
 }
 
 const Tree: FC<{ x: number; y: number; height: number }> = ({ x, y, height }) => {
-    const trunkHeight = height * 0.4;
-    const trunkWidth = height * 0.1;
-    const foliageHeight = height * 0.7;
-    const foliageWidth = height * 0.4;
-  
+    const boxSize = height / 10;
+    const trunkHeight = 6;
+    const foliageWidth = 5;
+    const foliageHeight = 5;
+
+    const renderBlock = (bx: number, by: number, color: string, isTrunk = false) => (
+        <div
+            className="absolute"
+            style={{
+                left: `${bx * boxSize}px`,
+                bottom: `${by * boxSize}px`,
+                width: `${boxSize}px`,
+                height: `${boxSize}px`,
+                backgroundColor: color,
+                border: `1px solid rgba(0,0,0,0.2)`,
+            }}
+        />
+    );
+
     return (
-        <div className="absolute" style={{ left: `${x}px`, bottom: `${y}px`, height: `${height}px`, width: `${foliageWidth}px` }}>
+        <div className="absolute" style={{ left: `${x}px`, bottom: `${y}px` }}>
             {/* Trunk */}
-            <div
-                className="absolute"
-                style={{
-                    bottom: 0,
-                    left: `50%`,
-                    transform: 'translateX(-50%)',
-                    width: `${trunkWidth}px`,
-                    height: `${trunkHeight}px`,
-                    backgroundColor: '#8B4513',
-                }}
-            />
+            {Array.from({ length: trunkHeight }).map((_, i) =>
+                renderBlock(Math.floor(foliageWidth / 2), i, '#654321', true)
+            )}
+            
             {/* Foliage */}
-            <div
-                className="absolute"
-                style={{
-                    bottom: `${trunkHeight * 0.8}px`,
-                    left: '0px',
-                    width: '100%',
-                    height: `${foliageHeight}px`,
-                    backgroundColor: '#228B22',
-                    borderRadius: '50% 50% 20% 20% / 70% 70% 30% 30%',
-                }}
-            />
-            <div
-                className="absolute"
-                style={{
-                    bottom: `${trunkHeight * 0.9}px`,
-                    left: `${foliageWidth * 0.1}px`,
-                    width: `${foliageWidth * 0.8}`,
-                    height: `${foliageHeight * 0.8}`,
-                    backgroundColor: '#3CB371',
-                    borderRadius: '50%',
-                }}
-            />
+            {Array.from({ length: foliageHeight }).map((_, fy) =>
+                 Array.from({ length: foliageWidth }).map((_, fx) => {
+                    const dist = Math.sqrt(Math.pow(fx - foliageWidth / 2, 2) + Math.pow(fy - foliageHeight / 2, 2));
+                    if (dist > foliageWidth / 2.2) return null;
+                    const color = (fx + fy * foliageWidth) % 2 === 0 ? '#228B22' : '#006400';
+                    return renderBlock(fx, fy + trunkHeight, color);
+                })
+            )}
+             {/* Canopy top */}
+             {Array.from({ length: foliageWidth-2 }).map((_, fx) => {
+                const color = (fx) % 2 === 0 ? '#228B22' : '#006400';
+                return renderBlock(fx+1, trunkHeight + foliageHeight, color);
+            })}
         </div>
     );
 };
