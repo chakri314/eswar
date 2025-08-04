@@ -22,23 +22,14 @@ export const Bird: FC<BirdProps> = ({ y, rotation, x, size }) => {
       }}
       aria-label="bird"
     >
-      <svg viewBox="0 0 38 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="bird-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#F0F0F0" />
-            </linearGradient>
-            <radialGradient id="eye-gradient" cx="50%" cy="50%" r="50%" fx="25%" fy="25%">
-                <stop offset="0%" stopColor="hsl(var(--card))" />
-                <stop offset="95%" stopColor="hsl(var(--card), 0.5)" />
-            </radialGradient>
-        </defs>
-        <path d="M14.9095 27.2106C13.2536 27.6182 11.4394 27.2473 10.1118 26.155C8.78423 25.0628 8.0583 23.3643 8.13578 21.6139L8.73977 8.43389C8.81725 6.68353 9.70423 5.06883 11.1611 4.02113C12.618 2.97344 14.5029 2.61563 16.1953 3.06106L23.5152 5.16321C25.2076 5.60864 26.5898 6.78446 27.3061 8.40115C28.0224 10.0178 27.9944 11.8842 27.2285 13.447L21.372 25.034C20.606 26.5969 19.1413 27.6749 17.4435 27.9701L14.9095 27.2106Z" fill="url(#bird-gradient)"/>
-        <path d="M23.5152 5.16321L29.8398 12.0194L37.1597 9.91724L23.5152 5.16321Z" fill="hsl(var(--primary))" stroke="hsl(var(--primary-foreground), 0.2)" strokeWidth="0.5" />
-        <path d="M16 11L14 15L10 13L16 11Z" fill="hsl(var(--primary), 0.8)" />
-        <ellipse cx="23.9515" cy="9.17838" rx="2.32489" ry="2.25902" fill="url(#eye-gradient)"/>
-        <ellipse cx="24.3878" cy="9.0238" rx="0.871832" ry="0.847131" fill="hsl(var(--foreground))"/>
-      </svg>
+        <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.4285 28C7.14285 28 0 21.7778 0 14C0 6.22222 7.14285 0 15.4285 0C23.7143 0 34.2857 6.22222 34.2857 14C34.2857 21.7778 23.7143 28 15.4285 28Z" fill="#FFD700"/>
+            <path d="M10 2C10 2 20 2 26 8" stroke="white" strokeWidth="4" strokeLinecap="round" />
+            <path d="M37.1429 11.6667H30L34.2857 7L40 9.33333L37.1429 11.6667Z" fill="#F44336"/>
+            <path d="M37.1429 16.3333H30L34.2857 21L40 18.6667L37.1429 16.3333Z" fill="#D32F2F"/>
+            <path d="M10.2857 8.16667C12.4542 8.16667 14.2857 9.8731 14.2857 12.25C14.2857 14.6269 12.4542 16.3333 10.2857 16.3333C8.1172 16.3333 6.28571 14.6269 6.28571 12.25C6.28571 9.8731 8.1172 8.16667 10.2857 8.16667Z" fill="white" stroke="black" strokeWidth="1"/>
+            <circle cx="9.5" cy="12" r="2" fill="black"/>
+        </svg>
     </div>
   );
 };
