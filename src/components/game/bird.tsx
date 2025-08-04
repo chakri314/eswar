@@ -25,8 +25,8 @@ export const Bird: FC<BirdProps> = ({ y, rotation, x, size }) => {
       <svg viewBox="0 0 38 28" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
             <linearGradient id="bird-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="hsl(var(--accent), 0.8)" />
-                <stop offset="100%" stopColor="hsl(var(--accent))" />
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="#F0F0F0" />
             </linearGradient>
             <radialGradient id="eye-gradient" cx="50%" cy="50%" r="50%" fx="25%" fy="25%">
                 <stop offset="0%" stopColor="hsl(var(--card))" />
