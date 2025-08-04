@@ -6,9 +6,9 @@ import { StartScreen } from './start-screen';
 import { GameOverScreen } from './game-over-screen';
 import { fetchMotivationalMessage } from '@/app/actions';
 import { Cloud } from './cloud';
+import { DesertPipe } from './desert-pipe';
 import { Pipe } from './pipe';
 import { TreePipe } from './tree-pipe';
-import { DesertPipe } from './desert-pipe';
 
 
 // Game constants
@@ -54,8 +54,8 @@ const themeConfig = {
   sky: {
     background: 'from-sky-300 to-primary',
     PipeComponent: Pipe,
-    groundStyle: { 
-        background: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
+    groundStyle: {
+        backgroundImage: 'linear-gradient(to right, #228B22 50%, #3CB371 50%)',
         backgroundSize: '40px 100%',
         borderTop: '4px solid #8B4513',
     },
@@ -64,8 +64,8 @@ const themeConfig = {
   forest: {
     background: 'from-emerald-400 to-green-800',
     PipeComponent: TreePipe,
-    groundStyle: { 
-        background: 'linear-gradient(to right, #556B2F 50%, #6B8E23 50%)',
+    groundStyle: {
+        backgroundImage: 'linear-gradient(to right, #556B2F 50%, #6B8E23 50%)',
         backgroundSize: '40px 100%',
         borderTop: '4px solid #2F4F4F',
     },
@@ -74,8 +74,8 @@ const themeConfig = {
   desert: {
     background: 'from-amber-400 to-orange-600',
     PipeComponent: DesertPipe,
-    groundStyle: { 
-        background: 'linear-gradient(to right, #F4A460 50%, #D2B48C 50%)',
+    groundStyle: {
+        backgroundImage: 'linear-gradient(to right, #F4A460 50%, #D2B48C 50%)',
         backgroundSize: '40px 100%',
         borderTop: '4px solid #8B4513',
     },
