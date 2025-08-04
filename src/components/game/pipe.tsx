@@ -20,6 +20,7 @@ export const Pipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, gameHeig
         style={{
           width: `${pipeWidth}px`,
           height: `${topPipeHeight}px`,
+          borderRadius: '5px',
         }}
         aria-hidden="true"
       >
@@ -31,6 +32,7 @@ export const Pipe: FC<PipeProps> = ({ x, topPipeHeight, pipeWidth, gap, gameHeig
           top: `${bottomPipeTop}px`,
           width: `${pipeWidth}px`,
           height: `${bottomPipeHeight}px`,
+          borderRadius: '5px',
         }}
         aria-hidden="true"
       >
