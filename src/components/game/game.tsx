@@ -62,7 +62,7 @@ const themeConfig = {
     showClouds: true,
   },
   forest: {
-    background: 'from-emerald-400 to-green-800',
+    background: 'from-slate-400 to-emerald-700',
     PipeComponent: TreePipe,
     groundStyle: {
         backgroundImage: 'linear-gradient(to right, #556B2F 50%, #6B8E23 50%)',
@@ -347,7 +347,9 @@ const Game = () => {
         className="absolute bottom-0 w-full z-10"
         style={{ 
           height: GROUND_HEIGHT,
-          ...groundStyle,
+          backgroundImage: groundStyle.backgroundImage,
+          backgroundSize: groundStyle.backgroundSize,
+          borderTop: groundStyle.borderTop,
           backgroundPositionX: `${groundX}px`,
           willChange: 'background-position-x'
         }}
