@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Floppy',
-  description: 'A floppy bird game created with Firebase Studio',
+  title: 'Brave Bird',
+  description: 'A brave bird game created with Firebase Studio',
 };
 
 export default function RootLayout({

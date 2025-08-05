@@ -25,7 +25,7 @@ const PIPE_SPEED = 3.5;
 const PIPE_INTERVAL = 1400; // ms
 const GROUND_HEIGHT = 20;
 const NUM_CLOUDS = 5;
-const HITBOX_MARGIN = 5; // px
+const HITBOX_MARGIN = 0; // px
 
 type GameState = 'start' | 'playing' | 'gameOver';
 
@@ -122,7 +122,7 @@ const Game = () => {
   
   // Load high score from local storage
   useEffect(() => {
-    const savedHighScore = localStorage.getItem('floppyBirdHighScore');
+    const savedHighScore = localStorage.getItem('braveBirdHighScore');
     if (savedHighScore) {
       setHighScore(parseInt(savedHighScore, 10));
     }
@@ -159,7 +159,7 @@ const Game = () => {
           fetchMessage('gameover');
           if (scoreRef.current > highScoreRef.current) {
             setHighScore(scoreRef.current);
-            localStorage.setItem('floppyBirdHighScore', scoreRef.current.toString());
+            localStorage.setItem('braveBirdHighScore', scoreRef.current.toString());
           }
       }
   }, [fetchMessage]);
@@ -316,7 +316,7 @@ const Game = () => {
       className={`relative overflow-hidden bg-gradient-to-b ${background} shadow-2xl rounded-lg border-4 border-foreground/10 select-none transition-all duration-1000 ease-in-out`}
       style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
       role="application"
-      aria-label="Floppy Bird Game"
+      aria-label="Brave Bird Game"
     >
       {BackgroundComponent && <BackgroundComponent />}
       {showClouds && clouds.map((cloud, index) => (
