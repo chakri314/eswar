@@ -30,7 +30,7 @@ export async function getGlobalHighScore(): Promise<number> {
   }
 }
 
-export async function setGlobalHighScore(score: number) {
+export async function setGlobalHighScore(score: number): Promise<void> {
   try {
     await setDoc(doc(db, 'scores', 'globalHighScore'), {
       score: score,
