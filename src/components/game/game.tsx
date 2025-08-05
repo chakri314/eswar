@@ -10,6 +10,7 @@ import { DesertBackground, DesertPipe } from './desert-pipe';
 import { Pipe } from './pipe';
 import { TreePipe } from './tree-pipe';
 import { ForestBackground } from './forest-pipe';
+import { getGlobalHighScore, setGlobalHighScore } from '@/app/actions';
 
 
 // Game constants
@@ -120,12 +121,13 @@ const Game = () => {
   useEffect(() => { highScoreRef.current = highScore; }, [highScore]);
   useEffect(() => { groundXRef.current = groundX; }, [groundX]);
   
-  // Load high score from local storage
+  // Load high score from Firestore
   useEffect(() => {
-    const savedHighScore = localStorage.getItem('braveBirdHighScore');
-    if (savedHighScore) {
-      setHighScore(parseInt(savedHighScore, 10));
-    }
+    const fetchHighScore = async () => {
+      const hs = await getGlobalHighScore();
+      setHighScore(hs);
+    };
+    fetchHighScore();
   }, []);
 
   // Initialize clouds
@@ -159,7 +161,7 @@ const Game = () => {
           fetchMessage('gameover');
           if (scoreRef.current > highScoreRef.current) {
             setHighScore(scoreRef.current);
-            localStorage.setItem('braveBirdHighScore', scoreRef.current.toString());
+            setGlobalHighScore(scoreRef.current);
           }
       }
   }, [fetchMessage]);
@@ -173,6 +175,11 @@ const Game = () => {
     setGroundX(0);
     lastPipeTimeRef.current = 0;
     fetchMessage('loading');
+    const fetchHighScore = async () => {
+      const hs = await getGlobalHighScore();
+      setHighScore(hs);
+    };
+    fetchHighScore();
   }, [fetchMessage]);
 
   const startGame = useCallback(() => {
